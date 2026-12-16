@@ -45,14 +45,18 @@ function containsAll(text, words, context) {
   for (const word of words) assertValid(new RegExp(word, 'i').test(text), `${context} must mention ${word}`);
 }
 function hasNonBlankValue(text, label) {
-  const match = text.match(new RegExp(`^- ${label}:[ \t]*(\\S.*)$`, 'im'));
+  const shortLabel = label.replace(/ (decision|approach)$/, '');
+  const suffix = label.slice(shortLabel.length);
+  const name = `${shortLabel}(?:${suffix})?`;
+  const match = text.match(new RegExp(`^- (?:\\*\\*${name}:\\*\\*|\\*\\*${name}\\*\\*:|${name}:)[ \t]*(\\S[^\\r\\n]*)$`, 'im'));
   assertValid(match && match[1].trim().length > 8, `Architecture plan must complete ${label}`);
 }
 export const checks = {
   'step1-architecture': (root) => {
     const architecture = readText(root, 'docs/architecture.md');
     containsAll(architecture, ['Presentation tier', 'Logic tier', 'Data tier', '8000', '5173', '27017', 'Activity tracking', 'Teams', 'Leaderboard', 'Workout suggestions'], 'Architecture document');
-    for (const label of ['Presentation tier decision', 'Logic tier decision', 'Data tier decision', 'Activity tracking approach', 'Team management approach', 'Leaderboard approach', 'Workout suggestions approach']) hasNonBlankValue(architecture, label);
+    const decisions = architecture.match(/^## Implementation decisions[ \t]*\r?\n([\s\S]*?)(?=^##[ \t]+|(?![\s\S]))/im)?.[1] ?? '';
+    for (const label of ['Presentation tier decision', 'Logic tier decision', 'Data tier decision', 'Activity tracking approach', 'Team management approach', 'Leaderboard approach', 'Workout suggestions approach']) hasNonBlankValue(decisions, label);
     containsAll(architecture, ['npm run test:data --prefix octofit-tracker/backend', 'npm run test:api --prefix octofit-tracker/backend', 'npm test --prefix octofit-tracker/frontend'], 'Test plan');
   },
   'step2-data': (root) => {
