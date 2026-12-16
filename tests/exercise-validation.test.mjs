@@ -219,6 +219,19 @@ test('step one requires a completed architecture plan', () => {
   assert.doesNotThrow(() => checks['step1-architecture'](root));
 });
 
+test('step one accepts bold short labels but still requires every decision', () => {
+  const root = copyAll();
+  const architecture = path.join(root, 'docs/architecture.md');
+  const completed = fs.readFileSync(architecture, 'utf8')
+    .replaceAll(/^- (.*) (?:decision|approach):$/gm, '- **$1:** Follow the documented contract.');
+  fs.writeFileSync(architecture, completed);
+  assert.doesNotThrow(() => checks['step1-architecture'](root));
+  for (const label of ['Presentation tier', 'Logic tier', 'Data tier', 'Activity tracking', 'Team management', 'Leaderboard', 'Workout suggestions']) {
+    fs.writeFileSync(architecture, completed.replace(`- **${label}:** Follow the documented contract.`, `- **${label}:**`));
+    assert.throws(() => checks['step1-architecture'](root), /Architecture plan must complete/);
+  }
+});
+
 test('data grader rejects placeholder seed script', () => {
   const root = copyAll();
   assert.throws(() => checks['step2-data'](root), /required validation|placeholder/);
