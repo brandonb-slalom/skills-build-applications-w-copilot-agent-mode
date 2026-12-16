@@ -33,8 +33,8 @@ OctoFit Tracker is a three-tier application for a school fitness program. The st
 - Data tier decision: Define required fields and relationships in the Mongoose models. Preserve idempotent demo seeding and unrelated records.
 - Activity tracking approach: Validate the submitted fields and user and team IDs, including whether both records exist. Store the references, activity details, computed points, and occurrence time; list saved activities.
 - Team management approach: Validate and create teams with their name, mascot, and members; list the stored teams and members.
-- Leaderboard approach: Sum activity points by team, sort highest first, and return team names, totals, and 1-based ranks.
-- Workout suggestions approach: Look up the user by email, consider their goal and recent activities, and return matching workouts with a reason. Return a 4xx for an unknown user.
+- Leaderboard approach: Sum activity points by team, including teams with no activities, sort highest first, and return team names, totals, and 1-based ranks.
+- Workout suggestions approach: Look up the user by email and return workouts whose focus exactly matches their goal or one of their ten most recent activity types, with goal matches first and a reason for each match. Return an empty list when nothing matches and a 4xx for an unknown user.
 
 Implement and test the data tier first, then the activity and team services, leaderboard and suggestions, and finally the frontend. Keep authentication out of this exercise.
 
