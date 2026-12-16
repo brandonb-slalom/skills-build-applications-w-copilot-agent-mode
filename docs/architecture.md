@@ -28,13 +28,13 @@ OctoFit Tracker is a three-tier application for a school fitness program. The st
 
 ## Implementation decisions
 
-- **Presentation tier:** Keep React components responsible for rendering and accessible loading, empty, and error states. Use the shared API client and relative `/api` paths, retaining the existing Vite proxy and optional base URL override.
-- **Logic tier:** Keep HTTP handling in Express routes and validation and application behavior in services. Return deliberate 4xx responses for invalid input and preserve the existing response envelopes.
-- **Data tier:** Define required fields and relationships in the Mongoose models. Preserve idempotent demo seeding and unrelated records.
-- **Activity tracking:** Validate the submitted fields and user and team IDs, including whether both records exist. Store the references, activity details, computed points, and occurrence time; list saved activities.
-- **Team management:** Validate and create teams with their name, mascot, and members; list the stored teams and members.
-- **Leaderboard:** Sum activity points by team, sort highest first, and return team names, totals, and 1-based ranks.
-- **Workout suggestions:** Look up the user by email, consider their goal and recent activities, and return matching workouts with a reason. Return a 4xx for an unknown user.
+- Presentation tier decision: Keep React components responsible for rendering and accessible loading, empty, and error states. Use the shared API client and relative `/api` paths, retaining the existing Vite proxy and optional base URL override.
+- Logic tier decision: Keep HTTP handling in Express routes and validation and application behavior in services. Return deliberate 4xx responses for invalid input and preserve the existing response envelopes.
+- Data tier decision: Define required fields and relationships in the Mongoose models. Preserve idempotent demo seeding and unrelated records.
+- Activity tracking approach: Validate the submitted fields and user and team IDs, including whether both records exist. Store the references, activity details, computed points, and occurrence time; list saved activities.
+- Team management approach: Validate and create teams with their name, mascot, and members; list the stored teams and members.
+- Leaderboard approach: Sum activity points by team, sort highest first, and return team names, totals, and 1-based ranks.
+- Workout suggestions approach: Look up the user by email, consider their goal and recent activities, and return matching workouts with a reason. Return a 4xx for an unknown user.
 
 Implement and test the data tier first, then the activity and team services, leaderboard and suggestions, and finally the frontend. Keep authentication out of this exercise.
 
