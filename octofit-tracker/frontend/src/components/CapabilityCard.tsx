@@ -3,9 +3,7 @@ import { ReactNode, useEffect, useState } from 'react';
 type Props = {
   title: string;
   description: string;
-  path: string;
-  getJson: <T>(path: string) => Promise<T>;
-  dataKey: string;
+  loadItems: () => Promise<Record<string, unknown>[]>;
   emptyText: string;
   renderItem: (item: Record<string, unknown>, index: number) => ReactNode;
 };
@@ -15,20 +13,20 @@ type State =
   | { status: 'error' }
   | { status: 'success'; items: Record<string, unknown>[] };
 
-export function CapabilityCard({ title, description, path, getJson, dataKey, emptyText, renderItem }: Props) {
+export function CapabilityCard({ title, description, loadItems, emptyText, renderItem }: Props) {
   const [state, setState] = useState<State>({ status: 'loading' });
 
   useEffect(() => {
     let active = true;
-    getJson<Record<string, Record<string, unknown>[]>>(path)
-      .then((data) => {
-        if (active) setState({ status: 'success', items: data[dataKey] ?? [] });
+    loadItems()
+      .then((items) => {
+        if (active) setState({ status: 'success', items });
       })
       .catch(() => {
         if (active) setState({ status: 'error' });
       });
     return () => { active = false; };
-  }, [path, dataKey, getJson]);
+  }, [loadItems]);
 
   return <section className="card h-100"><div className="card-body">
     <h2 className="h4">{title}</h2>
