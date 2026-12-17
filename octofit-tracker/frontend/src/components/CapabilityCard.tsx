@@ -1,10 +1,10 @@
 import { ReactNode, useEffect, useState } from 'react';
-import { getJson } from '../api/client.js';
 
 type Props = {
   title: string;
   description: string;
   path: string;
+  getJson: <T>(path: string) => Promise<T>;
   dataKey: string;
   emptyText: string;
   renderItem: (item: Record<string, unknown>, index: number) => ReactNode;
@@ -15,7 +15,7 @@ type State =
   | { status: 'error' }
   | { status: 'success'; items: Record<string, unknown>[] };
 
-export function CapabilityCard({ title, description, path, dataKey, emptyText, renderItem }: Props) {
+export function CapabilityCard({ title, description, path, getJson, dataKey, emptyText, renderItem }: Props) {
   const [state, setState] = useState<State>({ status: 'loading' });
 
   useEffect(() => {
@@ -28,7 +28,7 @@ export function CapabilityCard({ title, description, path, dataKey, emptyText, r
         if (active) setState({ status: 'error' });
       });
     return () => { active = false; };
-  }, [path, dataKey]);
+  }, [path, dataKey, getJson]);
 
   return <section className="card h-100"><div className="card-body">
     <h2 className="h4">{title}</h2>
